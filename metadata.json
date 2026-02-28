@@ -1,0 +1,9 @@
+{
+  "name": "MedSage | Feel Your Best",
+  "description": "Professional health intelligence platform for personalized wellness protocols and daily tracking.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

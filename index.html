@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MedSage | Feel Your Best</title>
+    <meta name="description" content="AI health platform that's easy to use. Track your food, exercise, and medicine.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f0fdfa;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --bg-surface: #ffffff;
+            --bg-sidebar: rgba(255, 255, 255, 0.9);
+            --accent: #10b981;
+            --text-main: #000000;
+            --text-muted: #4b5563;
+            --border-color: rgba(16, 185, 129, 0.1);
+            --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme='dark'] {
+            --bg-main: #020617;
+            --bg-card: rgba(15, 23, 42, 0.8);
+            --bg-surface: #0f172a;
+            --bg-sidebar: rgba(15, 23, 42, 0.95);
+            --accent: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --card-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        [data-theme='sea'] {
+            --bg-main: #042f2e;
+            --bg-card: rgba(13, 148, 136, 0.15);
+            --bg-surface: #0d9488;
+            --bg-sidebar: rgba(4, 47, 46, 0.95);
+            --accent: #2dd4bf;
+            --text-main: #ccfbf1;
+            --text-muted: #5eead4;
+            --border-color: rgba(45, 212, 191, 0.1);
+            --card-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.5s ease, color 0.5s ease;
+        }
+
+        .font-display { font-family: 'Outfit', sans-serif; }
+
+        .glass-sidebar {
+            background: var(--bg-sidebar);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-right: 1px solid var(--border-color);
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Dynamic overrides for theme consistency */
+        [data-theme='dark'] .bg-white, [data-theme='sea'] .bg-white { background-color: var(--bg-surface) !important; }
+        [data-theme='dark'] .text-black, [data-theme='sea'] .text-black { color: var(--text-main) !important; }
+        [data-theme='dark'] .text-slate-800, [data-theme='sea'] .text-slate-800 { color: var(--text-main) !important; }
+        [data-theme='dark'] .text-slate-900, [data-theme='sea'] .text-slate-900 { color: var(--text-main) !important; }
+        [data-theme='dark'] .text-slate-500, [data-theme='sea'] .text-slate-500 { color: var(--text-muted) !important; }
+        [data-theme='dark'] .bg-slate-50, [data-theme='sea'] .bg-slate-50 { background-color: rgba(255,255,255,0.03) !important; }
+        [data-theme='dark'] .border-slate-100, [data-theme='sea'] .border-slate-100 { border-color: var(--border-color) !important; }
+
+        .text-gradient-blue-green {
+            background: linear-gradient(135deg, #059669 0%, #0284c7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-blue-green-gradient {
+            background: linear-gradient(135deg, var(--accent) 0%, #0ea5e9 100%);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { 
+            background: #cbd5e1; 
+            border-radius: 10px; 
+        }
+
+        .timer-screen {
+            background: radial-gradient(circle at center, var(--bg-surface) 0%, var(--bg-main) 100%);
+        }
+        
+        .floating-glow {
+            filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.2));
+        }
+
+        /* Cinematic Background for Landing */
+        .cinematic-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+            z-index: 0;
+        }
+
+        .glass-premium {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes drift {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .animate-drift {
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.41.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
